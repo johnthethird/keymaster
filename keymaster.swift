@@ -71,7 +71,7 @@ func main() {
   }
 
   if (action == "set") {
-    context.evaluatePolicy(policy, localizedReason: "set to your password") { success, error in
+    context.evaluatePolicy(policy, localizedReason: "set to your password\nkey=\(key)") { success, error in
       if success {
         guard setPassword(key: key, password: secret) else {
           print("Error setting password")
@@ -88,7 +88,7 @@ func main() {
   }
 
   if (action == "get") {
-    context.evaluatePolicy(policy, localizedReason: "access to your password") { success, error in
+    context.evaluatePolicy(policy, localizedReason: "access to your password\nkey=\(key)") { success, error in
       if success {
         guard let password = getPassword(key: key) else {
           print("Error getting password")
@@ -105,7 +105,7 @@ func main() {
   }
 
   if (action == "delete") {
-    context.evaluatePolicy(policy, localizedReason: "delete your password") { success, error in
+    context.evaluatePolicy(policy, localizedReason: "delete your password\nkey=\(key)") { success, error in
       if success {
         guard deletePassword(key: key) else {
           print("Error deleting password")
